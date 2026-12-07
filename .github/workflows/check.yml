@@ -1,0 +1,39 @@
+name: Check
+
+# Runs the same check command you run locally. If it passes on your machine,
+# it passes here.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Kickoff sets up the stack's toolchain here. For example, Node:
+      # - uses: actions/setup-node@v4
+      #   with:
+      #     node-version: 22
+      #     cache: npm
+      # or Python:
+      # - uses: actions/setup-python@v5
+      #   with:
+      #     python-version: "3.12"
+
+      # Until kickoff has run (it deletes KICKOFF.md), scripts/check.sh is a placeholder,
+      # so the check is skipped instead of failing.
+      - name: Kickoff not done yet
+        if: hashFiles('KICKOFF.md') != ''
+        run: echo "::notice::KICKOFF.md is still here, so kickoff hasn't run. Skipping the check."
+
+      - name: Check
+        if: hashFiles('KICKOFF.md') == ''
+        run: bash scripts/check.sh

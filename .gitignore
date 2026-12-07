@@ -1,0 +1,10 @@
+# Local env files. .env.example is committed; real values never are.
+.env*
+!.env.example
+
+# OS and editor noise
+.DS_Store
+*.log
+
+# Add the stack's build output and dependency folders at kickoff
+# (for example node_modules/, .next/, dist/, __pycache__/, .venv/).
