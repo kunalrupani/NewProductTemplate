@@ -2,7 +2,7 @@
 
 This project was made from, or adopted, [NewProductTemplate](https://github.com/kunalrupani/NewProductTemplate). It can also run [SoftwareFactory](https://github.com/kunalrupani/SoftwareFactory). This file explains how the two fit together and how to use them side by side.
 
-![The two tracks: by hand and the software factory, both reading and updating docs/DESIGN.md and ending on main, then a manual deploy](process-map.svg)
+![A project starts once, from KICKOFF.md (new product) or ADOPT.md (existing repo), which write the first docs/DESIGN.md. Then two tracks, by hand and the software factory, both read and update it and end on main, then a manual deploy](process-map.svg)
 
 ## Two repos, two jobs
 

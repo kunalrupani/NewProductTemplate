@@ -16,14 +16,19 @@ How to use this file:
 
 ## At a glance: 2 tracks, one design doc
 
-![The two tracks: by hand and the software factory, both reading and updating docs/DESIGN.md and ending on main, then a manual deploy](process-map.svg)
+![A project starts once, from KICKOFF.md (new product) or ADOPT.md (existing repo), which write the first docs/DESIGN.md. Then two tracks, by hand and the software factory, both read and update it and end on main, then a manual deploy](process-map.svg)
 
-Work reaches production on one of 2 tracks. **By hand**, you and one agent session follow §3. **Through the software factory** (optional; see §9 and `docs/FACTORY.md`), agents carry a GitHub issue labeled `factory` to a pull request, each job in its own git worktree at `.worktrees/<job-id>`. Both tracks read `docs/DESIGN.md` before they start, change it in the same PR as the code, and end on `main`. Deploying is a separate step a person runs.
+A project starts once: `KICKOFF.md` writes the first `docs/DESIGN.md` for a new product, or `ADOPT.md` writes it from the code of an existing repo, recording past work as milestone M0. After that, work reaches production on one of 2 tracks. **By hand**, you and one agent session follow §3. **Through the software factory** (optional; see §9 and `docs/FACTORY.md`), agents carry a GitHub issue labeled `factory` to a pull request, each job in its own git worktree at `.worktrees/<job-id>`. Both tracks read `docs/DESIGN.md` before they start, change it in the same PR as the code, and end on `main`. Deploying is a separate step a person runs.
 
 The same flow as a Mermaid chart, which GitHub draws from text you can edit:
 
 ```mermaid
 flowchart LR
+  subgraph start["Start, once"]
+    direction TB
+    K["New product: KICKOFF.md<br/>interviews you, writes it"]
+    A["Existing repo: ADOPT.md<br/>reads the code, asks you<br/>past work = M0, built"]
+  end
   subgraph hand["By hand: §3"]
     direction LR
     S1["1 Decide<br/>owner decisions<br/>docs/features/*.md"] --> S2["2 Milestone<br/>M#35; + Done when"] --> S3["3 Build<br/>branch + PR"] --> S4["4 Verify<br/>the check command"] --> S5["5 Docs<br/>DESIGN.md = today"] --> S6["6 Ship<br/>merge the PR"]
@@ -38,6 +43,8 @@ flowchart LR
   end
 
   D[("docs/DESIGN.md<br/>the product, today")]
+  K -- "first version" --> D
+  A -- "first version" --> D
   S2 -- "adds M#35; and Done when" --> D
   S5 -- "rewrites it to match the build" --> D
   F1 -. "checks the issue fits" .-> D

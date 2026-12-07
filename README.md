@@ -4,7 +4,7 @@ A starting point for building a product with an AI coding agent doing most of th
 
 It pairs with [SoftwareFactory](https://github.com/kunalrupani/SoftwareFactory), an optional tool that turns labeled GitHub issues into reviewed pull requests once the product is running.
 
-![The two tracks: by hand and the software factory, both reading and updating docs/DESIGN.md and ending on main, then a manual deploy](docs/process-map.svg)
+![A project starts once, from KICKOFF.md (new product) or ADOPT.md (existing repo), which write the first docs/DESIGN.md. Then two tracks, by hand and the software factory, both read and update it and end on main, then a manual deploy](docs/process-map.svg)
 
 ## Start a new product
 
