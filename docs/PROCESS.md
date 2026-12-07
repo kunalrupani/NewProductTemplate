@@ -7,6 +7,7 @@ The idea in one line: **decide in writing, build in small milestones, prove each
 How to use this file:
 
 - **Starting a new project from this template?** Ask your coding agent to follow `KICKOFF.md`. It walks you through §0 and leaves you ready for the first milestone.
+- **Bringing this process into a repo that already has code?** Ask your coding agent to follow `ADOPT.md` from NewProductTemplate. It reads the code, drafts `docs/DESIGN.md` describing the product as it is today, asks you what's intended, and records past work as milestone M0.
 - **Starting a new project some other way?** Work through §0 once. It gets you the design doc, the instructions file, the repo and the environments the rest of the process needs.
 - **Building a feature in a running project?** Skip to §3.
 - **Using the software factory?** Read §9 and `docs/FACTORY.md`.
@@ -65,6 +66,8 @@ A factory `spec.md` lives in `factory/jobs/<id>/` and isn't committed. The lasti
 ---
 
 ## 0. Kickoff: before the first feature
+
+> **Existing repo?** §0 still applies, with 3 differences, all handled by `ADOPT.md`: DESIGN.md is drafted from the code and then checked with the owner, finding by finding, instead of from an interview alone; the check command wraps the repo's existing lint, test and build steps; and past work goes in as milestone **M0, built**, so the next piece of work is M1.
 
 Do these in order. Each one is quick, and every later step assumes they exist. If you skip one, the process breaks down later in a way that's hard to trace back.
 

@@ -10,7 +10,7 @@
 # that write to shared systems (a shared dev database, live APIs); run those
 # separately and say how in AGENTS.md.
 #
-# Kickoff replaces the placeholder below with the stack's real steps, in this
+# Kickoff (or adoption, for an existing repo) replaces the placeholder below with the stack's real steps, in this
 # order where they exist, for example:
 #   npm ci            # only when node_modules is missing or stale
 #   npx eslint
@@ -19,5 +19,5 @@
 #   npm run build
 set -euo pipefail
 
-echo "scripts/check.sh: no checks configured yet. Kickoff (KICKOFF.md) fills this in." >&2
+echo "scripts/check.sh: no checks configured yet. Kickoff (KICKOFF.md) or adoption (ADOPT.md) fills this in." >&2
 exit 1

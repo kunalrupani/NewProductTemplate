@@ -1,6 +1,6 @@
 # <Product>
 
-> **TEMPLATE, NOT FILLED IN YET.** This project was made from NewProductTemplate and kickoff hasn't run. Before any other task, follow `KICKOFF.md` with the owner. Kickoff deletes this note. (Working on NewProductTemplate itself? Ignore this note and keep the placeholders.)
+> **TEMPLATE, NOT FILLED IN YET.** This project was made from NewProductTemplate and kickoff hasn't run. Before any other task, follow `KICKOFF.md` with the owner (or, in a repo that already had code, `ADOPT.md` from NewProductTemplate). Either one deletes this note. (Working on NewProductTemplate itself? Ignore this note and keep the placeholders.)
 
 <One paragraph: who uses the product, what they do, what they get, and how money moves.>
 

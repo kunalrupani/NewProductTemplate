@@ -74,6 +74,8 @@ Every variable here is also in `.env.example`, without a value.
 
 Build in order. One milestone per branch and PR. Don't start the next until this one's *Done when* passes.
 
+<!-- Adopted an existing repo? Replace M1 Foundations with "M0: Existing product (adopted <date>, built)" and make your next work M1. See ADOPT.md §3. -->
+
 **M1: Foundations**
 Schema and migrations, access rules, environment validation, error tracking, `<transitionX>`, a seeded admin, the check command and CI.
 *Done when:* the schema builds from scratch on a fresh database; an anonymous client can't read private rows; the owner's account is admin; `bash scripts/check.sh` passes locally and in CI.

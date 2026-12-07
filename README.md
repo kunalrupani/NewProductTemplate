@@ -24,11 +24,36 @@ It pairs with [SoftwareFactory](https://github.com/kunalrupani/SoftwareFactory),
 
 4. **Optional: add the software factory** once the MVP is running, for the stream of small changes that follows. See [docs/FACTORY.md](docs/FACTORY.md).
 
+## Start from an existing repo
+
+Already have code? Don't use **Use this template**: that makes a new, empty repo. Bring the process into the repo you have instead.
+
+1. **Open the existing repo** in Claude Code, with a clean working tree and enough env setup to run it locally (a dev database, never production).
+2. **Run adoption.** Ask:
+
+   > Adopt NewProductTemplate into this repo, following ADOPT.md from https://github.com/kunalrupani/NewProductTemplate.
+
+   The agent copies the template's files in on a branch (`adopt-template`) without overwriting anything. It merges an existing `CLAUDE.md`, `.gitignore` and CI instead. It then **reads the codebase first** and drafts `docs/DESIGN.md` describing the product as it is today.
+3. **Answer "intended or accident?"** The agent sorts what it found into 3 kinds: *confirmed*, *needs your call* and *unknown*. It asks you about the second kind one at a time, and records the third under "Risks and open decisions". Nothing existing is written down as intended without your yes, and no app code is "fixed" along the way.
+4. **Approve the rules.** The agent proposes the rules that must never break from patterns the code already follows, and wraps the repo's existing lint, test and build commands in `scripts/check.sh`.
+5. **Merge the PR.** Past work is recorded as milestone **M0, built**. Your next piece of work is M1, built the normal way (`docs/PROCESS.md` §3).
+
+Allow 30 to 60 minutes for your questions. Old notes, specs or tickets help with the "why" questions, but you don't need a written PRD.
+
+| | New product | Existing repo |
+| --- | --- | --- |
+| Instructions | [`KICKOFF.md`](KICKOFF.md) | [`ADOPT.md`](ADOPT.md) |
+| How the template gets in | **Use this template** | The agent copies files in on a branch, merging what exists |
+| Where DESIGN.md comes from | Interviewing you about what to build | Reading the code, then asking you what's intended |
+| Stack, check command, CI | Scaffolded | Wrapped around what's already there |
+| First milestone | M1 Foundations | M0 "existing product", already built; the next work is M1 |
+
 ## What's in it
 
 | File | What it's for |
 | --- | --- |
 | [`KICKOFF.md`](KICKOFF.md) | Instructions for the agent that turns the template into your product. Deleted when kickoff is done. |
+| [`ADOPT.md`](ADOPT.md) | Instructions for the agent that brings the process into a repo that already has code. Never copied into the repo. |
 | [`AGENTS.md`](AGENTS.md) | The contract for anyone changing the repo: the spec pointer, rules that must never break, commands, fresh-checkout setup. Placeholders until kickoff. |
 | [`CLAUDE.md`](CLAUDE.md) | One line, `@AGENTS.md`, so Claude Code and every other agent read the same rules. |
 | [`docs/PROCESS.md`](docs/PROCESS.md) | The process: kickoff (§0), the documents (§1), the design doc's shape (§2), the 6 steps for every feature (§3), database changes, rules, templates, the PR checklist, and the factory (§9). |
@@ -55,7 +80,7 @@ If DESIGN.md and the code ever disagree, nobody "fixes" either without asking th
 | | NewProductTemplate | SoftwareFactory |
 | --- | --- | --- |
 | Is | A way of working, copied once | A tool, installed and upgraded from tagged releases |
-| Used | Day 0 of every product | After the MVP is running, optional |
+| Used | Day 0 of every product, or the day an existing repo adopts it | After the MVP is running, optional |
 | Owns | `AGENTS.md`, `docs/`, `scripts/check.sh`, `.github/` | `factory/`, `.claude/agents/`, `.claude/skills/factory/` |
 
 The template gives the factory what it needs: one check command, an `AGENTS.md` its agents read, and a design doc to judge issues against. The factory gives the process a second track for small work. Full details: [docs/FACTORY.md](docs/FACTORY.md).

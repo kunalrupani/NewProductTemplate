@@ -1,6 +1,6 @@
 # Using this template with the SoftwareFactory
 
-This project was made from [NewProductTemplate](https://github.com/kunalrupani/NewProductTemplate). It can also run [SoftwareFactory](https://github.com/kunalrupani/SoftwareFactory). This file explains how the two fit together and how to use them side by side.
+This project was made from, or adopted, [NewProductTemplate](https://github.com/kunalrupani/NewProductTemplate). It can also run [SoftwareFactory](https://github.com/kunalrupani/SoftwareFactory). This file explains how the two fit together and how to use them side by side.
 
 ![The two tracks: by hand and the software factory, both reading and updating docs/DESIGN.md and ending on main, then a manual deploy](process-map.svg)
 
@@ -39,6 +39,15 @@ The factory gives the process a second track. Small, well-scoped work skips the 
    - you have small issues you'd like built without writing them yourself.
 5. **Apply the spec-first add-ons** below, so the factory's agents follow this process.
 6. **Run both tracks** day to day.
+
+## The order of things for an existing repo
+
+1. **Adopt the template.** In the existing repo, ask: *"Adopt NewProductTemplate into this repo, following ADOPT.md from https://github.com/kunalrupani/NewProductTemplate."* The agent drafts `docs/DESIGN.md` from the code, checks it with you, writes `AGENTS.md` and `scripts/check.sh`, and opens a PR. Past work becomes milestone M0.
+2. **Close the gaps by hand.** Work through the fixes under "Risks and open decisions", and add tests for the main flow if adoption didn't.
+3. **Install the factory** when the same conditions as above hold, with "M1 is built" read as "M0 is recorded and the check command really protects the main flow". In a running product with a backlog, this can be soon after adoption.
+4. **Apply the spec-first add-ons** below, and **run both tracks**.
+
+If the repo already runs the factory, adopting the template doesn't change it. Apply the spec-first add-ons once `docs/DESIGN.md` exists, and point `factory/checks.sh` at `scripts/check.sh`.
 
 ## Installing the factory into a project made from this template
 

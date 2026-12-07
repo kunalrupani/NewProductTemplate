@@ -8,6 +8,8 @@ Work in the root of the new repo. Do the steps in order. Ask the owner whenever 
 
 Stop and tell the owner if any of these fail.
 
+- The repo has no application code yet. If it already has code, stop: this is the wrong file. Use `ADOPT.md` from NewProductTemplate instead.
+
 - This repo was created from NewProductTemplate (`AGENTS.md` starts with the "TEMPLATE, NOT FILLED IN YET" note), and it isn't NewProductTemplate itself (`git remote get-url origin`).
 - It's a git repository with a GitHub remote called `origin`, and `gh auth status` shows a user who can push.
 - The working tree is clean.
